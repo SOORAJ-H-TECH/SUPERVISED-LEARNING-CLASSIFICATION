@@ -1,0 +1,43 @@
+import pandas as pd
+df=pd.read_csv('C:\\Users\\Galaxy Book 4\\OneDrive\\Desktop\\titanic_data.csv')
+df
+import pandas as pd
+import seaborn as sns
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn import preprocessing
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from sklearn.preprocessing import LabelEncoder
+df.isna()
+df.isna().sum()
+X = df.fillna("age", axis=1)
+X
+df["age"] = df["age"].fillna(df["age"].median())
+df
+df.drop(['who','embarked','fare','parch','pclass','sibsp','embark_town','alone','deck','adult_male'],axis=1)le = LabelEncoder()
+le = LabelEncoder()
+df["sex"] = le.fit_transform(df["sex"])
+df["alone"] = le.fit_transform(df["alone"])
+le
+a=df[['sex','class']]
+a
+y=df['survived']
+y
+x=a
+a
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df['sex'] = le.fit_transform(df['sex'])
+df['class']=le. fit_transform(df['class'])
+
+a=df[['sex','class','age']]
+a
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
+x_train,x_test,y_train,y_test
+lgr=LogisticRegression()
+lgr.fit(x_train,y_train)
+y_pred=lgr.predict(x_test)
+accuracy=accuracy_score(y_test,y_pred)
+accuracy
